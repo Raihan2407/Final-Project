@@ -1,0 +1,29 @@
+{
+  "name": "tutorai-education-chatbot",
+  "version": "1.0.0",
+  "description": "TutorAI — Chatbot Edukasi berbasis Gemini AI untuk membantu belajar Pemrograman dan Kecerdasan Buatan",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "keywords": [
+    "chatbot",
+    "education",
+    "gemini",
+    "ai",
+    "nodejs",
+    "express",
+    "llm",
+    "tutor"
+  ],
+  "author": "Raihan Darma Putra",
+  "license": "ISC",
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.0.0",
+    "express": "^5.1.0"
+  }
+}

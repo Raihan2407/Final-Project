@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TutorAI — Asisten Belajar Pemrograman & AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">🎓</span>
+          <span class="logo-text">TutorAI</span>
+        </div>
+        <p class="logo-sub">Asisten Belajar Pemrograman & AI</p>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="section-label">KONFIGURASI MODEL</p>
+        <div class="config-list">
+          <div class="config-item">
+            <span class="config-key">Model</span>
+            <span class="config-val">gemini-2.5-flash</span>
+          </div>
+          <div class="config-item">
+            <span class="config-key">Temperature</span>
+            <span class="config-val">0.7</span>
+          </div>
+          <div class="config-item">
+            <span class="config-key">Top-P</span>
+            <span class="config-val">0.90</span>
+          </div>
+          <div class="config-item">
+            <span class="config-key">Top-K</span>
+            <span class="config-val">40</span>
+          </div>
+          <div class="config-item">
+            <span class="config-key">Max Tokens</span>
+            <span class="config-val">2048</span>
+          </div>
+          <div class="config-item">
+            <span class="config-key">Mode</span>
+            <span class="config-val">Multi-turn</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="section-label">TOPIK YANG BISA DITANYA</p>
+        <div class="topic-list">
+          <button class="topic-btn" onclick="setPrompt('Jelaskan apa itu Artificial Intelligence?')">🤖 Apa itu AI?</button>
+          <button class="topic-btn" onclick="setPrompt('Bagaimana cara kerja Large Language Model?')">🧠 Cara kerja LLM</button>
+          <button class="topic-btn" onclick="setPrompt('Jelaskan konsep API dan cara menggunakannya')">🔌 Konsep API</button>
+          <button class="topic-btn" onclick="setPrompt('Apa itu Node.js dan kapan digunakan?')">⚙️ Node.js</button>
+          <button class="topic-btn" onclick="setPrompt('Jelaskan perbedaan antara temperature, top_p, dan top_k pada model AI')">📊 Parameter AI</button>
+          <button class="topic-btn" onclick="setPrompt('Bagaimana cara membuat chatbot dengan Gemini API?')">💬 Chatbot Gemini</button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="author-card">
+          <span class="author-avatar">👤</span>
+          <div class="author-info">
+            <p class="author-name">Raihan Darma Putra</p>
+            <p class="author-role">Developer — Hacktiv8</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CHAT AREA -->
+    <main class="chat-area">
+
+      <!-- TOP BAR -->
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="status-dot"></div>
+          <span class="status-text">TutorAI sedang aktif</span>
+        </div>
+        <div class="topbar-right">
+          <span class="session-info" id="msg-count">0 pesan dalam sesi ini</span>
+          <button class="btn-reset" onclick="resetChat()" title="Reset Percakapan">
+            🔄 Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- CHAT BOX -->
+      <div class="chat-box" id="chat-box">
+        <!-- Pesan akan di-render oleh JavaScript -->
+      </div>
+
+      <!-- TYPING INDICATOR -->
+      <div class="typing-wrap" id="typing-indicator">
+        <div class="typing-avatar">🎓</div>
+        <div class="typing-bubble">
+          <span class="typing-label">TutorAI sedang menyiapkan jawaban</span>
+          <div class="typing-dots">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INPUT AREA -->
+      <div class="input-section">
+        <form id="chat-form" class="input-form">
+          <textarea
+            id="user-input"
+            placeholder="Ketik pertanyaan Anda tentang pemrograman atau AI di sini..."
+            rows="1"
+            autocomplete="off"
+          ></textarea>
+          <button type="submit" id="send-btn">
+            <span class="send-icon">➤</span>
+          </button>
+        </form>
+        <p class="input-hint">Enter untuk mengirim &nbsp;·&nbsp; Shift+Enter untuk baris baru &nbsp;·&nbsp; Didukung oleh Google Gemini 2.5 Flash</p>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
